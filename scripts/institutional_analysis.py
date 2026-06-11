@@ -54,7 +54,7 @@ for ax, metric, title in [
     )
     ax.set_title(title, fontsize=13, fontweight="bold")
     ax.set_ylabel(title)
-    ax.set_ylim(0.5, 1.05)
+    ax.set_ylim(bottom=0)
     ax.tick_params(axis="x", rotation=30)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)

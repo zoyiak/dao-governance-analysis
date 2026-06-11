@@ -1,0 +1,16 @@
+# Large per-DAO raw fetch files (one parquet/csv pair per DAO; collectively
+# >1 GB). Regenerable via `python scripts/snapshot_pilot.py`; the resume
+# logic skips any DAO whose pair is already on disk.
+data/raw/
+
+# Consolidated raw export (>50 MB; regenerable from data/raw/ via
+# `python scripts/snapshot_pilot.py --use-cache`).
+data/dao_governance_data.parquet
+data/dao_governance_data.csv
+
+# Atomic-write tempfiles produced during parquet writes.
+*.tmp
+
+# Python bytecode cache.
+__pycache__/
+*.pyc

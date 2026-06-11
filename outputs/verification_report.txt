@@ -1,0 +1,127 @@
+============================================================
+  VERIFICATION REPORT — Snapshot DAO Governance Pilot
+  generated: 2026-06-11 11:03:21 UTC
+  seed:      42
+============================================================
+  loaded C:\Users\zoyia\ws1\dao-governance-analysis\data\dao_summary.csv   (2323 rows)
+  loaded C:\Users\zoyia\ws1\dao-governance-analysis\data\dao_quarterly_metrics.csv   (126 rows)
+
+============================================================
+CHECK 1 — Independent metric recomputation
+============================================================
+  Implementations compared:
+    Gini:   pairwise mean-difference (sorted closed form)  vs  Lorenz-curve trapezoidal
+    Top-10: full descending sort                            vs  np.partition (k-largest)
+  Tolerance: 1e-09
+  Sampled 50 proposals (seed=42).
+  Loaded votes for 50 sampled proposals in 8.3s.
+  max |gini_pairwise − gini_lorenz|     = 4.441e-16
+  max |top10_descending − top10_partition| = 3.331e-16
+  RESULT: PASS
+
+============================================================
+CHECK 2 — External totals (sum_vp  vs  Snapshot scores_total)
+============================================================
+  Tolerance: < 0.1% relative difference
+  Sampled 30 proposals (seed=42).
+
+  dao        proposal_id                        sum_vp       scores_total     % diff
+  ---------- ---------------------- ------------------ ------------------ ----------
+  Optimism   0xa9457a5344747a6c27…     16,481,503.6618    16,481,503.6618    0.0000%
+  Arbitrum   0x6a1997509ef099f1b8…    121,362,606.5904   121,362,606.5904    0.0000%
+  Arbitrum   0x4ad37b12ffe5c334e0…    147,015,423.3360   147,015,423.3360    0.0000%
+  Aave       QmUasF6yZRzQR7yzvjgT…         16,669.7660        16,669.7660    0.0000%
+  Optimism   0xb6054ed78153c9112c…     12,424,237.4977    12,424,237.4977    0.0000%
+  Lido       0x0ec9ab354316501d66…          1,015.7800         1,015.7800    0.0000%
+  Arbitrum   0xf9fd09839ad10b0bb1…    186,662,636.5081   186,662,636.5081    0.0000%
+  Lido       0x72ef77bca2d5e5ba00…          8,249.5700         8,249.5700    0.0000%
+  Aave       0x6f70e60abd398e1ff0…        468,456.7852       468,456.7852    0.0000%
+  Gitcoin    0xd7eec49493ad459def…     10,222,586.8571    10,222,586.8571    0.0000%
+  Arbitrum   0x8e7ef50a5d0e27635d…    176,232,846.8840   176,232,846.8840    0.0000%
+  Aave       0xb800d3ab766305fd57…        460,551.1198       460,551.1198    0.0000%
+  Uniswap    0x730241466ef1146d10…     29,410,908.3713    29,410,908.3713    0.0000%
+  Optimism   0x710d91f3922cdb8635…     11,815,241.5629    11,815,241.5629    0.0000%
+  Lido       0xd6b140135c34c7a968…             14.7800            14.7800    0.0000%
+  Arbitrum   0xe18e16008e896937d3…    153,590,983.7363   153,590,983.7364    0.0000%
+  Aave       0x162f529a3f25f4c136…        400,040.8774       400,040.8774    0.0000%
+  Lido       0x7ea98c84bc30c8b4dc…     57,626,527.1258    57,626,527.1258    0.0000%
+  ENS        0xf0ad5ad5a1ee353a65…      1,485,803.9363     1,485,803.9363    0.0000%
+  Lido       0x6a20255167d34332d4…          3,448.6423         3,448.6423    0.0000%
+  Aave       0xcce9760adea9061769…        196,299.2780       196,299.2780    0.0000%
+  Lido       0xbfc4ba2d1f76996f9a…     70,430,679.7830    70,430,679.7830    0.0000%
+  Aave       0x602046cab7a8a9abc1…        651,311.0784       651,311.0784    0.0000%
+  Arbitrum   0x44dedacbdae9589044…    183,452,042.4307   183,452,042.4307    0.0000%
+  Aave       0xceb72907ec281318c0…        357,373.5043       357,373.5043    0.0000%
+  Aave       0x2cbfeb5c5329c4d172…        563,091.3824       563,091.3824    0.0000%
+  Aave       0x127be8af9854581fdb…        634,598.6618       634,598.6618    0.0000%
+  Aave       0xc131152a6521f32bde…        696,815.5452       696,815.5452    0.0000%
+  Aave       0xa8b018962096aa1fc2…        492,423.6804       492,423.6804    0.0000%
+  Arbitrum   0x373dfa89fc9c5ccba8…    138,782,106.4871   138,782,106.4871    0.0000%
+
+  max % difference: 0.0000%   (over 30 comparable proposals)
+  RESULT: PASS
+
+============================================================
+CHECK 3 — Structural assertions
+============================================================
+
+  (a) no duplicate voter within any proposal (scanned per DAO file)
+      Aave: 3,184,353 votes, 0 duplicate (proposal, voter) pairs
+      Arbitrum: 5,675,585 votes, 0 duplicate (proposal, voter) pairs
+      ENS: 126,194 votes, 0 duplicate (proposal, voter) pairs
+      Gitcoin: 211,906 votes, 0 duplicate (proposal, voter) pairs
+      Lido: 82,659 votes, 0 duplicate (proposal, voter) pairs
+      Optimism: 1,144,456 votes, 0 duplicate (proposal, voter) pairs
+      Uniswap: 312,281 votes, 0 duplicate (proposal, voter) pairs
+      total duplicates: 0   → PASS
+
+  (b) all Gini values in [0, 1]
+      out-of-range: 0 of 2323
+      → PASS
+
+  (c) all top-10 shares in (0, 1]
+      out-of-range: 0 of 2323
+      → PASS
+
+  (d) top-10 share == 1.0 wherever num_voters <= 10  (mechanical identity)
+      proposals with <=10 voters: 55
+      violators (top10 != 1.0):    0
+      → PASS
+
+  (e) no proposal in metrics with zero voters
+      proposals with 0 voters in summary: 0
+      → PASS
+
+  CHECK 3 OVERALL: PASS
+    3a no-duplicate-voter           PASS
+    3b Gini in [0,1]                PASS
+    3c top10 in (0,1]               PASS
+    3d top10==1 when n<=10          PASS
+    3e no-zero-voter                PASS
+
+============================================================
+CHECK 4 — Aggregation (random DAO-quarter recomputed from dao_summary)
+============================================================
+  picked: dao=ENS  quarter=2021Q2
+  quarterly file says:
+    mean_gini        = 0.0064
+    mean_top10_share = 0.0046
+    mean_voter_count = 2174
+    proposal_count   = 1
+  recomputed (independent groupby on dao_summary):
+    mean_gini        = 0.0064
+    mean_top10_share = 0.0046
+    mean_voter_count = 2174
+    proposal_count   = 1
+  match: gini=True  top10=True  voters=True  n=True
+  RESULT: PASS
+
+============================================================
+OVERALL
+============================================================
+  CHECK 1 metric-recompute        PASS
+  CHECK 2 external-totals         PASS
+  CHECK 3 structural              PASS
+  CHECK 4 aggregation             PASS
+
+  VERIFICATION PASSED

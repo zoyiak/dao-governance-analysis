@@ -1,0 +1,30 @@
+============================================================
+  Integrity checks
+============================================================
+
+(a) Proposals per DAO:
+dao
+Aave        948
+Arbitrum    408
+ENS          93
+Gitcoin     182
+Lido        411
+Optimism     93
+Uniswap     193
+
+(b) Proposals with exactly 1000 fetched votes (possible truncation): 2
+    dao                                                        proposal_id                                  proposal_title  reported_votes
+Gitcoin 0xb8dfbefd47373a98ac4684af50f61dad738650830f4f106347cb3c4a8dec79ab       [Proposal] Revamp Gitcoin 2025 Governance            1000
+   Lido 0x78bbc81011457ffcc0d2183de2a813869708d4f9996f4af3df8b669510950cf3 RockLogic Slashing Incident Staker Compensation            1000
+
+(c) Proposals where fetched count != reported count: 1 / 2328
+     dao                                                        proposal_id  fetched_votes  reported_votes
+Arbitrum 0xa0e14b85197d73e825ac30f72b7d895d644ed06159a32a578f4efe47a2739b2f          49535           49531
+
+(d) Proposals with zero fetched votes (excluded from metrics): 5
+    dao                                                        proposal_id                                                                    proposal_title  reported_votes
+Uniswap                     QmU5sggJNTQmSQtxecdsAJxXn9fgSwYz1dXpSpDcgwAqqy                                             [Temp Check] Fund UNI Grants Program?               0
+Uniswap 0xb773c977c2f88e0450b8c00edaa336e37a8e5f7379b4816e3de4306f7f763a44 🚀 Big News! Uniswap Just Voted to Supercharge the $gSTG Distribution in Phase 1!                0
+   Lido 0xbb695011a71f135c02df1e7dca44b6cf3129e3927254190cfe278f36f09380e5       Lido to launch phase 2 of the $LDO distribution after successful DAO vote!                0
+   Lido 0x61f7ef1b04d69004209ad1ceab93896c76e9245cd0377fae24c077d213fbc48c                                                     Муsterу Box | LIDO x Snapshot               0
+   Lido 0xdc853ea0d1057cb9504e721936e79fe9008e41f6086669b6a28495e3b6cf1804                                                     Mystery Box | LIDO x Snapshot               0
