@@ -215,19 +215,73 @@ def fetch_all_votes(dao_name: str, proposal_id: str) -> list[dict]:
     return all_votes
 
 
+def _partial_paths(dao_name: str) -> tuple[str, str]:
+    """Append-only CSV checkpoints for an in-progress DAO fetch."""
+    safe = dao_name.replace(os.sep, "_").replace(" ", "_")
+    return (
+        os.path.join(RAW_DIR, f"proposals_{safe}.partial.csv"),
+        os.path.join(RAW_DIR, f"votes_{safe}.partial.csv"),
+    )
+
+
+def _append_partial(
+    dao_name: str, prop_row: dict, vote_rows_for_prop: list[dict]
+) -> None:
+    """Append one completed proposal (and its votes) to the partial CSVs."""
+    os.makedirs(RAW_DIR, exist_ok=True)
+    p_path, v_path = _partial_paths(dao_name)
+    p_header = not os.path.exists(p_path)
+    pd.DataFrame([prop_row]).to_csv(p_path, mode="a", header=p_header, index=False)
+    if vote_rows_for_prop:
+        v_header = not os.path.exists(v_path)
+        pd.DataFrame(vote_rows_for_prop).to_csv(
+            v_path, mode="a", header=v_header, index=False
+        )
+
+
+def _load_partial(dao_name: str) -> tuple[list[dict], list[dict], set[str]]:
+    """Load already-completed proposals/votes from partial CSVs, if any."""
+    p_path, v_path = _partial_paths(dao_name)
+    if not os.path.exists(p_path):
+        return [], [], set()
+    p_df = pd.read_csv(p_path)
+    v_df = pd.read_csv(v_path) if os.path.exists(v_path) else pd.DataFrame()
+    proposal_rows = p_df.to_dict("records") if not p_df.empty else []
+    vote_rows = v_df.to_dict("records") if not v_df.empty else []
+    done_ids = {str(pid) for pid in p_df["proposal_id"]} if not p_df.empty else set()
+    return proposal_rows, vote_rows, done_ids
+
+
+def _clear_partial(dao_name: str) -> None:
+    for path in _partial_paths(dao_name):
+        if os.path.exists(path):
+            os.remove(path)
+
+
 def _fetch_dao(dao_name: str, space_id: str) -> tuple[list[dict], list[dict]]:
-    """Fetch every closed proposal and every vote for a single DAO."""
-    proposal_rows: list[dict] = []
-    vote_rows: list[dict] = []
+    """
+    Fetch every closed proposal and every vote for a single DAO.
+    Resumable: after each proposal's votes finish, the row and its votes
+    are appended to partial CSV checkpoints under data/raw/. On restart,
+    proposals already present in the partial are skipped (we re-fetch only
+    the cheap proposals list, never their expensive vote sets).
+    """
+    proposal_rows, vote_rows, done_ids = _load_partial(dao_name)
+    if done_ids:
+        print(f"  [resume] partial cache: {len(done_ids)} proposals already "
+              f"saved ({len(vote_rows)} votes); skipping their vote fetch")
+
     proposals = fetch_all_proposals(dao_name, space_id)
     print(f"  total proposals for {dao_name}: {len(proposals)}")
     for i, prop in enumerate(proposals, 1):
         prop_id = prop["id"]
+        if prop_id in done_ids:
+            continue
         title = (prop.get("title") or "")[:200]
         print(f"  [{dao_name} {i}/{len(proposals)}] "
               f"proposal {prop_id[:10]}… ({title[:60]})")
         votes = fetch_all_votes(dao_name, prop_id)
-        proposal_rows.append({
+        prop_row = {
             "dao": dao_name,
             "space_id": space_id,
             "proposal_id": prop_id,
@@ -235,9 +289,10 @@ def _fetch_dao(dao_name: str, space_id: str) -> tuple[list[dict], list[dict]]:
             "created": int(prop["created"]),
             "end": int(prop["end"]) if prop.get("end") is not None else None,
             "reported_votes": int(prop.get("votes") or 0),
-        })
+        }
+        new_votes: list[dict] = []
         for v in votes:
-            vote_rows.append({
+            row = {
                 "dao": dao_name,
                 "space_id": space_id,
                 "proposal_id": prop_id,
@@ -245,7 +300,11 @@ def _fetch_dao(dao_name: str, space_id: str) -> tuple[list[dict], list[dict]]:
                 "voting_power": float(v["vp"]) if v.get("vp") is not None else 0.0,
                 "choice": str(v.get("choice")) if v.get("choice") is not None else "",
                 "vote_timestamp": int(v["created"]),
-            })
+            }
+            new_votes.append(row)
+        proposal_rows.append(prop_row)
+        vote_rows.extend(new_votes)
+        _append_partial(dao_name, prop_row, new_votes)
     return proposal_rows, vote_rows
 
 
@@ -269,6 +328,7 @@ def fetch_all(daos: dict[str, str]) -> tuple[pd.DataFrame, pd.DataFrame]:
             p_df = pd.DataFrame(proposal_rows)
             v_df = pd.DataFrame(vote_rows)
             save_dao_raw(dao_name, p_df, v_df)
+            _clear_partial(dao_name)
         proposal_dfs.append(p_df)
         vote_dfs.append(v_df)
 

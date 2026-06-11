@@ -11,6 +11,9 @@ data/dao_governance_data.csv
 # Atomic-write tempfiles produced during parquet writes.
 *.tmp
 
+# Ephemeral fetch progress log — recreated on every snapshot_pilot.py run.
+outputs/fetch_log.txt
+
 # Python bytecode cache.
 __pycache__/
 *.pyc

@@ -12,7 +12,7 @@ Every parameter and rule below is stated as it is actually applied in code.
 deprecated `aave.eth` to the canonical `aavedao.eth`.
 
 Snapshot exposes a live API; results will differ for any later fetch as new
-proposals and votes are added.
+proposals and votes are added.![alt text]
 
 ## Data source
 
@@ -85,8 +85,8 @@ All GraphQL calls go through a single `request()` wrapper in
 | Backoff schedule | `min(2 ** attempt + 1, 60)` seconds (i.e. 2, 3, 5, 9, 17, 33, 60, 60, 60, 60) |
 | Retried on | HTTP 429, `requests` transport errors, JSON decode errors, GraphQL `errors` field |
 
-If all 5 attempts fail the script aborts with a `RuntimeError` — there is no
-silent fallback to partial data.
+If all 10 attempts fail the script aborts with a `RuntimeError` — there is
+no silent fallback to partial data.
 
 ## Metrics
 
@@ -172,9 +172,19 @@ The default fetch is resumable. On startup, the script checks each DAO in
 - If **either** is missing, the DAO is re-fetched in full and re-saved when
   it completes.
 
-This means a crash mid-fetch costs at most the DAO currently in progress;
-all previously completed DAOs are kept. To force a re-fetch, delete the
-corresponding `proposals_<DAO>.*` and `votes_<DAO>.*` files.
+This means a crash *between* DAOs costs nothing. To force a re-fetch,
+delete the corresponding `proposals_<DAO>.*` and `votes_<DAO>.*` files.
+
+**Within-DAO checkpoints.** While fetching a single DAO, after every
+proposal's vote set completes, the proposal row and its votes are appended
+to `data/raw/proposals_<DAO>.partial.csv` and
+`data/raw/votes_<DAO>.partial.csv`. On restart, if a partial exists for a
+DAO, those proposals are loaded back into memory and skipped during the
+new fetch — only the proposals list (one paginated query) is re-fetched
+from the API; no vote fetching is repeated. On successful DAO completion
+the partial files are deleted; on the next process start, only the final
+parquet/csv files are seen. A crash *within* a DAO therefore costs at most
+the votes of the single proposal in progress when the crash occurred.
 
 Derived datasets (computed from the raw data):
 
@@ -220,3 +230,10 @@ python scripts/quarterly_figures.py
 # Run the four-check verification pass over the saved raw + derived data.
 python scripts/verify_run.py
 ```
+## Sampling frame note
+Prior DAO studies  drew samples from
+DeepDAO. DeepDAO ceased updating o and explicitly disclaims use
+for research. sampling frame  from
+primary sources: governance-token market capitalization (CoinGecko) and
+Snapshot governance activity, with DeFiLlama treasury data as a secondary
+indicator.![alt text](deepdao_status_2026-06.png-1.png)
