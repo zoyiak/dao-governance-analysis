@@ -12,7 +12,7 @@ Every parameter and rule below is stated as it is actually applied in code.
 deprecated `aave.eth` to the canonical `aavedao.eth`.
 
 Snapshot exposes a live API; results will differ for any later fetch as new
-proposals and votes are added.![alt text]
+proposals and votes are added.
 
 ## Data source
 
@@ -231,9 +231,10 @@ python scripts/quarterly_figures.py
 python scripts/verify_run.py
 ```
 ## Sampling frame note
-Prior DAO studies  drew samples from
-DeepDAO. DeepDAO ceased updating o and explicitly disclaims use
-for research. sampling frame  from
-primary sources: governance-token market capitalization (CoinGecko) and
-Snapshot governance activity, with DeFiLlama treasury data as a secondary
-indicator.![alt text](deepdao_status_2026-06.png-1.png)
+
+Prior DAO studies commonly drew their samples from DeepDAO. DeepDAO has since
+ceased updating and explicitly disclaims its use for research, so the expanded
+study's sampling frame (see [`scripts/build_sampling_frame.py`](scripts/build_sampling_frame.py))
+is built from primary sources instead: governance-token market capitalization
+(CoinGecko) and Snapshot governance activity, with DeFiLlama treasury data as a
+secondary indicator.

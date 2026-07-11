@@ -1,0 +1,57 @@
+name,snapshot_space,snapshot_followers,closed_proposals,closed_proposals_capped,coingecko_id,market_cap_usd,defillama_slug,treasury_usd,on_chain_native,pahari_rank,in_pahari48,in_pilot,mechanical_verdict,significance_verdict,combined_verdict
+Decentraland,snapshot.dcl.eth,34897,2826,False,decentraland,130301216.0,decentraland,,,48,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Balancer,balancer.eth,36583,1065,False,balancer,6829900.0,balancer,13593641.07203,,39,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Aave,aavedao.eth,157575,948,False,aave,972912310.0,aave,110708002.12847,,6,True,True,qualifies,pass (in Pahari 48),QUALIFIES
+Aura,aurafinance.eth,1094,905,False,aura-finance,453683.0,aura,475877.72023999994,,,False,False,qualifies,pending: floor not set,pending floor
+Frax,frax.eth,4636,515,False,frax,239433354.0,frax,,,5,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Lido,lido-snapshot.eth,32645,411,False,lido-dao,223586502.0,lido,124005285.61276999,,4,True,True,qualifies,pass (in Pahari 48),QUALIFIES
+Arbitrum,arbitrumfoundation.eth,323576,408,False,arbitrum,522835163.0,arbitrum,,,,False,True,qualifies,pending: floor not set,pending floor
+Apecoin,apecoin.eth,36333,327,False,apecoin,128394730.0,apecoin,1465824.87796,,,False,False,qualifies,pending: floor not set,pending floor
+Gearbox,gearbox.eth,6505,281,False,gearbox,3769599.0,gearbox,2878919.24242,,41,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Shapeshift,shapeshiftdao.eth,6638,247,False,shapeshift-fox-token,2887875.0,shapeshift,3696822.67872,,47,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Sushi,sushigov.eth,61221,231,False,sushi,48290219.0,sushi,190943.19298999998,,40,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Curve,curve.eth,32966,203,False,curve-dao-token,378014981.0,curve-finance,572570.00905,,18,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Uniswap,uniswapgovernance.eth,125250,193,False,uniswap,1564621616.0,uniswap,1356689898.0912101,,1,True,True,qualifies,pass (in Pahari 48),QUALIFIES
+Gitcoin,gitcoindao.eth,150499,182,False,gitcoin,6957007.0,gitcoin,3857976.3935000002,,10,True,True,qualifies,pass (in Pahari 48),QUALIFIES
+Paraswap,paraswap-dao.eth,8195,120,False,paraswap,1161457.0,paraswap,1761.2071400000002,,42,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Proof of Humanity,poh.eth,58918,116,False,proof-of-humanity,,,,,,False,False,qualifies,pending: floor not set,pending floor
+Botto,botto.eth,546,106,False,botto,1691665.0,botto,1721027.69008,,38,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+1inch,1inch.eth,13732,103,False,1inch,100909949.0,1inch-network,6236849.286610001,,44,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+CoW Protocol,cowgrants.eth,128,95,False,cow-protocol,82449816.0,cow-protocol,,,33,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Optimism,opcollective.eth,204012,93,False,optimism,210166782.0,optimism,,,,False,True,qualifies,pending: floor not set,pending floor
+ENS,ens.eth,143032,93,False,ethereum-name-service,193895591.0,ens-domains,,,2,True,True,qualifies,pass (in Pahari 48),QUALIFIES
+Goldfinch,goldfinch.eth,616,91,False,goldfinch,9392055.0,goldfinch,,,25,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+BanklessDAO,banklessvault.eth,28694,84,False,bankless-dao,114708.0,,,,,False,False,qualifies,pending: floor not set,pending floor
+Lyra,lyra.eth,969,82,False,lyra-finance,,lyra,,,12,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+GMX,gmx.eth,75940,75,False,gmx,58459944.0,gmx,,,,False,False,qualifies,pending: floor not set,pending floor
+Euler,eulerdao.eth,1447,63,False,euler,21852939.0,euler,9153376.45966,,35,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Hop,hop.eth,22172,61,False,hop-protocol,32883.0,hop-protocol,448599.11562,,20,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Safe,safe.eth,17713,55,False,safe,68658372.0,safe,28002843.35843,,36,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Silo Finance,silofinance.eth,419,53,False,silo-finance,104303.0,silo-finance,3886002.4198299996,,11,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Tokenlon,tokenlon.eth,1191,49,False,tokenlon,23019121.0,tokenlon,,,37,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+SuperRare,superraredao.eth,734,36,False,superrare,10439291.0,superrare,,,28,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+Compound,comp-vote.eth,7317,36,False,compound-governance-token,170492763.0,compound,,,7,True,False,qualifies,pass (in Pahari 48),QUALIFIES
+ParagonsDAO,paragonsdao.eth,110,29,False,paragonsdao,4950597.0,paragonsdao,,,26,True,False,borderline — recheck at data freeze (29/30),pass (in Pahari 48),borderline — recheck at data freeze (29/30)
+ResearchHub,researchhub.eth,87,29,False,researchcoin,21762911.0,,,,30,True,False,borderline — recheck at data freeze (29/30),pass (in Pahari 48),borderline — recheck at data freeze (29/30)
+0x Protocol (ZRX),0xgov.eth,2045,27,False,0x,74821447.0,0x-protocol,,,9,True,False,fails: <30 closed proposals (27),pass (in Pahari 48),fails: <30 closed proposals (27)
+Nouns,nouns.eth,72,21,False,,,,,,17,True,False,fails: <30 closed proposals (21),pass (in Pahari 48),fails: <30 closed proposals (21)
+UMA,uma.eth,92,20,False,uma,35958902.0,uma,,,32,True,False,fails: <30 closed proposals (20),pass (in Pahari 48),fails: <30 closed proposals (20)
+Instadapp,instadapp-gov.eth,1034,19,False,instadapp,86516281.0,instadapp,,,15,True,False,fails: <30 closed proposals (19),pass (in Pahari 48),fails: <30 closed proposals (19)
+Yearn,ybaby.eth,4098,13,False,yearn-finance,68208220.0,yearn-finance,,,46,True,False,fails: <30 closed proposals (13),pass (in Pahari 48),fails: <30 closed proposals (13)
+VitaDAO,vitarna.eth,11,5,False,vita-token,,vitadao,,,,False,False,fails: <30 closed proposals (5),pending: floor not set,fails: <30 closed proposals (5)
+Sturdy Finance,(none),0,0,False,sturdy-finance,,sturdy-finance,,,34,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Stargate,(none),0,0,False,stargate-finance,75046650.0,stargate-finance,1417539.71809,,31,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Alchemix,(none),0,0,False,alchemix,8684374.0,alchemix,3006285.56557,,43,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Illuvium,(none),0,0,False,illuvium,27297252.0,illuvium,4311522.7104400005,,27,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Shutter,(none),0,0,False,shutter,,shutter,,,45,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Nexus Mutual,(none),0,0,False,nxm,78584288.0,nexus-mutual,3152094.94784,,24,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+DxDAO,(none),0,0,False,dxdao,,dxdao,,,23,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Angle,(none),0,0,False,angle-protocol,3234569.0,angle,,,22,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Cryptex,(none),0,0,False,cryptex-finance,3140884.0,cryptex-finance,455398.82155,,21,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Origin,(none),0,0,False,origin-protocol,11547364.0,origin-protocol,,,19,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Rari,(none),0,0,False,rari-governance-token,284965.0,rari-capital,,,16,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Ampleforth,(none),0,0,False,ampleforth,3982044.0,ampleforth,,,14,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+API3,(none),0,0,False,api3,36045463.0,api3,12499753.67962,,13,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Radicle,(none),0,0,False,radicle,10968374.0,radicle,,,8,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Maker,(none),0,0,False,maker,0.0,makerdao,,,3,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found
+Mantle,(none),0,0,False,mantle,1786636087.0,mantle,,,29,True,False,fails: no Snapshot space found,pass (in Pahari 48),fails: no Snapshot space found

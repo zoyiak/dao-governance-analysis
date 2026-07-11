@@ -1,0 +1,10 @@
+# Source: Pahari et al. (2026), arXiv:2604.25959, Table I.
+# Captured 2026-06-12 from user paste; preserved verbatim.
+
+Uniswap, ENS, Maker, Lido, Frax, Aave, Compound, Radicle, 0x Protocol (ZRX),
+Gitcoin, Silo Finance, Lyra, API3, Ampleforth, Instadapp, Rari, Nouns,
+Curve, Origin, Hop, Cryptex, Angle, DxDAO, Nexus Mutual, Goldfinch,
+ParagonsDAO, Illuvium, SuperRare, Mantle, ResearchHub, Stargate, UMA,
+CoW Protocol, Sturdy Finance, Euler, Safe, Tokenlon, Botto, Balancer,
+Sushi, Gearbox, Paraswap, Alchemix, 1inch, Shutter, Yearn, Shapeshift,
+Decentraland.
