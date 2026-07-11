@@ -13,6 +13,7 @@
 ## 2026-06-11
 - Full-history fetch completed (~4.5 hrs): 1,380 proposals, 7,553,081 votes
   (post-dedup) across 6 DAOs. Data collection date: 2026-06-10/11.
+  (Superseded — final total 2,328 proposals / 7 DAOs after Aave inclusion.)
 - Aave returned 0 proposals — space ID issue; under investigation, max 15 min.
   If unresolved: proceed with 6 DAOs, exclusion documented here and in METHODS.md.
 - RESULT: Gitcoin–ENS anomaly CONFIRMED on full history (Gini 0.987 vs 0.894;
