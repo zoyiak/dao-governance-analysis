@@ -3,8 +3,8 @@
   generated: 2026-06-11 11:03:21 UTC
   seed:      42
 ============================================================
-  loaded C:\Users\zoyia\ws1\dao-governance-analysis\data\dao_summary.csv   (2323 rows)
-  loaded C:\Users\zoyia\ws1\dao-governance-analysis\data\dao_quarterly_metrics.csv   (126 rows)
+  loaded data/dao_summary.csv   (2323 rows)
+  loaded data/dao_quarterly_metrics.csv   (126 rows)
 
 ============================================================
 CHECK 1 — Independent metric recomputation

@@ -554,8 +554,11 @@ def main() -> None:
     quarterly_path = os.path.join(DATA_DIR, "dao_quarterly_metrics.csv")
     summary = pd.read_csv(summary_path)
     quarterly = pd.read_csv(quarterly_path)
-    emit(f"  loaded {summary_path}   ({len(summary)} rows)")
-    emit(f"  loaded {quarterly_path}   ({len(quarterly)} rows)")
+    # Report project-relative paths so the output contains no machine-specific
+    # absolute path (and no local username).
+    rel = lambda p: os.path.relpath(p, PROJECT_DIR).replace(os.sep, "/")
+    emit(f"  loaded {rel(summary_path)}   ({len(summary)} rows)")
+    emit(f"  loaded {rel(quarterly_path)}   ({len(quarterly)} rows)")
 
     rng = np.random.default_rng(SEED)
     results: dict[str, bool] = {}
