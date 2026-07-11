@@ -512,7 +512,7 @@ only confirm that the code agrees with itself. `verify_run.py` implements every
 metric a second way and cross-checks against Snapshot's own totals, so a pipeline
 bug would have to be mirrored in three other places to escape detection.
 
-### No SQL, Etherscan, or Dune
+### Direct API access
 Snapshot votes live off-chain in Snapshot's own database rather than on Ethereum,
 and Snapshot exposes them through GraphQL. There is no SQL database to query and
 no on-chain transaction to look up.
