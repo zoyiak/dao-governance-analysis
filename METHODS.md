@@ -142,6 +142,15 @@ to printing it:
   excluded from per-proposal metrics by construction). Reported with proposal
   id and title so each can be manually inspected.
 
+Across the seven DAOs, **2,328** closed proposals were fetched but only
+**2,323** carry computable concentration metrics. The five-proposal gap is
+exactly the zero-vote proposals from check (d): with no votes, the top-k voter
+share and the Gini coefficient are mathematically undefined (a ratio over zero
+total voting power), so they cannot enter the per-proposal metric set. They are
+retained in the raw data and are not noise — they are substantively interesting
+as zero-participation cases (proposals that closed without a single vote), and
+are reported explicitly rather than silently dropped.
+
 ## Outputs
 
 Raw data (one pair of files per DAO; used as the `--use-cache` cache and as
