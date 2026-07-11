@@ -18,8 +18,8 @@ ENS · Gitcoin · Uniswap · Aave · Arbitrum · Optimism · Lido
 
 Snapshot Hub GraphQL API at `https://hub.snapshot.org/graphql` (no auth required).
 Institutional-conditions coding is hand-curated (`data/institutional_conditions.csv`).
-No Etherscan, Dune, or SQL: Snapshot votes are off-chain; see `WALKTHROUGH.md` §4
-for the reasons.
+Snapshot votes are off-chain; the API is queried directly as the source of truth
+(see `WALKTHROUGH.md` §4).
 
 ## Requirements
 

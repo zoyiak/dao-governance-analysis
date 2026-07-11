@@ -51,21 +51,11 @@ The sole data source is Snapshot's public GraphQL API.
 - Rate limit: no strict published figure; the pipeline self-throttles to one
   request every 0.7 seconds and backs off on any HTTP 429.
 
-### Not Etherscan, not Dune, no SQL
-
-The reasons for not using Etherscan, Dune, or SQL:
-
-- **Etherscan** is a block explorer that shows on-chain transactions. Snapshot
-  votes are off-chain (cryptographic signatures stored by Snapshot's
-  infrastructure to avoid gas costs), so Etherscan cannot see them. Etherscan
-  would apply to MakerDAO's on-chain votes but not to the DAOs in this
-  pipeline, all of which use Snapshot.
-- **Dune** is a SQL analytics platform built on an indexed blockchain database.
-  Dune indexes some Snapshot data through community-built tables, but
-  Snapshot's own API is the source of truth for its votes, and querying it
-  directly avoids depending on a community query being kept current.
-- **SQL** is absent because Snapshot is a GraphQL API rather than a SQL
-  database. The queries below are GraphQL.
+All data comes directly from Snapshot's GraphQL API, which is the source of
+truth for its votes. Snapshot voting is off-chain: votes are gasless signed
+messages stored by Snapshot's infrastructure, so they do not appear on block
+explorers. Querying the API directly also avoids depending on third-party
+indexes of Snapshot data being kept current.
 
 ## 5. Queries in the repo
 
