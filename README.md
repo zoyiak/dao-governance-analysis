@@ -1,4 +1,4 @@
-# DAO Governance Concentration — Snapshot Pipeline
+# DAO Governance Concentration: Snapshot Pipeline
 
 A resumable pipeline that fetches every *closed* proposal and every individual
 vote for seven major Ethereum DAOs from the Snapshot GraphQL API, computes two
@@ -6,7 +6,8 @@ voting-power concentration metrics per proposal (Gini coefficient, top-10
 share), aggregates them by DAO and calendar quarter, and independently verifies
 every number.
 
-Supports a manuscript currently under review.
+Part of my PhD dissertation's cross-DAO governance workstream (7 DAOs,
+voting-power concentration patterns).
 
 ## DAOs covered
 
@@ -15,10 +16,10 @@ ENS · Gitcoin · Uniswap · Aave · Arbitrum · Optimism · Lido
 
 ## Data source
 
-Snapshot Hub GraphQL API — `https://hub.snapshot.org/graphql` (no auth required).
+Snapshot Hub GraphQL API at `https://hub.snapshot.org/graphql` (no auth required).
 Institutional-conditions coding is hand-curated (`data/institutional_conditions.csv`).
-No Etherscan / Dune / SQL — Snapshot votes are off-chain; see `WALKTHROUGH.md` §4
-for why.
+No Etherscan, Dune, or SQL: Snapshot votes are off-chain; see `WALKTHROUGH.md` §4
+for the reasons.
 
 ## Requirements
 
@@ -30,8 +31,8 @@ pip install -r requirements.txt
 
 ## Quick start
 
-Two scripts run from a fresh clone using the committed summary data — no fetch
-needed:
+Two scripts run from a fresh clone using the committed summary data, with no
+fetch needed:
 
 ```bash
 python scripts/quarterly_figures.py        # 3 time-series / dissociation charts
@@ -54,18 +55,24 @@ python scripts/verify_run.py               # 4-check independent verification
 | Script | Output |
 |---|---|
 | `snapshot_pilot.py` | `data/dao_summary.csv` (per-proposal Gini / top-10), `data/dao_quarterly_metrics.csv`, `outputs/dao_governance_pilot.png`, `outputs/integrity_report.txt` |
-| `verify_run.py` | `outputs/verification_report.txt` — re-implements every metric a second way and cross-checks Snapshot's own `scores_total` |
+| `verify_run.py` | `outputs/verification_report.txt`: re-implements every metric a second way and cross-checks Snapshot's own `scores_total` |
 | `quarterly_figures.py` | `outputs/quarterly_{gini,top10}_by_dao.png`, `outputs/gini_vs_top10_scatter.png` |
 | `institutional_analysis.py` | `outputs/institutional_conditions_chart.png` |
-| `build_sampling_frame.py` | `data/sampling_frame_2026-06.csv` — candidate frame for a planned expanded study; not part of the core pipeline |
+| `build_sampling_frame.py` | `data/sampling_frame_2026-06.csv` (candidate frame for a planned expanded study; not part of the core pipeline) |
 | `investigate_aave.py` | one-off Snapshot space-id resolution (kept as a decision record) |
 
 ## Documentation
 
-- `METHODS.md` — paper-style methods (pagination, dedup, metric formulas, integrity checks)
-- `WALKTHROUGH.md` — plain-English guide to every script and query
-- `log.md` — dated decision log
+- `METHODS.md`: formal methods (pagination, dedup, metric formulas, integrity checks)
+- `WALKTHROUGH.md`: component-by-component guide to the scripts and queries
+- `log.md`: dated decision log
+
+## Tooling
+
+Portions of the code were developed with Claude Code; all analysis was
+independently verified (see `scripts/verify_run.py` and
+`outputs/verification_report.txt`).
 
 ## Author
 
-Zoyia Konstantopoulou — PhD Researcher, Durham University / NTNU
+Zoyia Konstantopoulou, PhD Researcher, Durham University / NTNU

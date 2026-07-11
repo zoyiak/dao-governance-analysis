@@ -7,7 +7,7 @@ Every parameter and rule below is stated as it is actually applied in code.
 
 ## Data collection date
 
-**Fetched:** `2026-06-10` through `2026-06-11` (UTC) — six DAOs collected on
+**Fetched:** `2026-06-10` through `2026-06-11` (UTC): six DAOs collected on
 2026-06-10, Aave added on 2026-06-11 after correcting the space id from the
 deprecated `aave.eth` to the canonical `aavedao.eth`.
 
@@ -49,7 +49,7 @@ The code applies exactly these filters:
 
 ## Pagination
 
-Both proposals and votes use **cursor pagination on `created` (ascending)** —
+Both proposals and votes use **cursor pagination on `created` (ascending)**,
 not offset pagination.
 
 - Page size: `first: 1000` (the API maximum).
@@ -59,7 +59,7 @@ not offset pagination.
 - Ordering: `orderBy: "created", orderDirection: asc`.
 - **De-duplication across pages:** because `created_gte` is inclusive, the
   last record of each page typically reappears on the next page. The loop
-  filters duplicates by record id — proposal `id` for proposals; vote `id`
+  filters duplicates by record id: proposal `id` for proposals; vote `id`
   *and* `voter` for votes (vote id is the primary key; voter dedup is
   defensive, since Snapshot allows at most one vote per voter per proposal).
 - **Termination:** the loop exits when the API returns fewer than 1000
@@ -85,7 +85,7 @@ All GraphQL calls go through a single `request()` wrapper in
 | Backoff schedule | `min(2 ** attempt + 1, 60)` seconds (i.e. 2, 3, 5, 9, 17, 33, 60, 60, 60, 60) |
 | Retried on | HTTP 429, `requests` transport errors, JSON decode errors, GraphQL `errors` field |
 
-If all 10 attempts fail the script aborts with a `RuntimeError` — there is
+If all 10 attempts fail the script aborts with a `RuntimeError`; there is
 no silent fallback to partial data.
 
 ## Metrics
@@ -133,7 +133,7 @@ and writes the full report to **`outputs/integrity_report.txt`** in addition
 to printing it:
 
 - **(a)** Number of proposals fetched per DAO.
-- **(b)** Any proposal whose fetched vote count is exactly 1000 — flagged as
+- **(b)** Any proposal whose fetched vote count is exactly 1000, flagged as
   a possible truncation artefact for manual review.
 - **(c)** Any proposal where the fetched vote count differs from the
   Snapshot-reported `votes` field on the proposal record. The first 50
@@ -147,7 +147,7 @@ Across the seven DAOs, **2,328** closed proposals were fetched but only
 exactly the zero-vote proposals from check (d): with no votes, the top-k voter
 share and the Gini coefficient are mathematically undefined (a ratio over zero
 total voting power), so they cannot enter the per-proposal metric set. They are
-retained in the raw data and are not noise — they are substantively interesting
+retained in the raw data and are not noise; they are substantively interesting
 as zero-participation cases (proposals that closed without a single vote), and
 are reported explicitly rather than silently dropped.
 
@@ -156,9 +156,9 @@ are reported explicitly rather than silently dropped.
 Raw data (one pair of files per DAO; used as the `--use-cache` cache and as
 the on-disk record for resume):
 
-- `data/raw/proposals_<DAO>.parquet` — every closed proposal returned by the
+- `data/raw/proposals_<DAO>.parquet`: every closed proposal returned by the
   API for one DAO, one row per proposal, before metric computation.
-- `data/raw/votes_<DAO>.parquet` — every deduplicated vote for that DAO.
+- `data/raw/votes_<DAO>.parquet`: every deduplicated vote for that DAO.
 
 Parquet is written via pandas (pyarrow / fastparquet) when available; on
 platforms without a pandas-compatible parquet engine the script falls back
@@ -189,7 +189,7 @@ proposal's vote set completes, the proposal row and its votes are appended
 to `data/raw/proposals_<DAO>.partial.csv` and
 `data/raw/votes_<DAO>.partial.csv`. On restart, if a partial exists for a
 DAO, those proposals are loaded back into memory and skipped during the
-new fetch — only the proposals list (one paginated query) is re-fetched
+new fetch; only the proposals list (one paginated query) is re-fetched
 from the API; no vote fetching is repeated. On successful DAO completion
 the partial files are deleted; on the next process start, only the final
 parquet/csv files are seen. A crash *within* a DAO therefore costs at most
@@ -197,34 +197,34 @@ the votes of the single proposal in progress when the crash occurred.
 
 Derived datasets (computed from the raw data):
 
-- `data/dao_governance_data.parquet` — one row per vote, schema preserved
+- `data/dao_governance_data.parquet`: one row per vote, schema preserved
   from the prior pipeline (`dao, space_id, proposal_id, proposal_title,
   voter, voting_power, choice, vote_timestamp`). Stored as parquet (zstd
   compressed) rather than CSV because the uncompressed CSV is >1 GB.
-- `data/dao_summary.csv` — one row per proposal, schema preserved from the
+- `data/dao_summary.csv`: one row per proposal, schema preserved from the
   prior pipeline (`dao, space_id, proposal_id, proposal_title, num_voters,
   total_voting_power, gini_coefficient, top10_share`) plus a new `created`
   column (UNIX seconds, UTC).
-- `data/dao_quarterly_metrics.csv` — per-DAO per-quarter aggregates.
+- `data/dao_quarterly_metrics.csv`: per-DAO per-quarter aggregates.
 
 Charts and reports:
 
-- `outputs/dao_governance_pilot.png` — three-panel comparison chart from
+- `outputs/dao_governance_pilot.png`: three-panel comparison chart from
   `snapshot_pilot.py`.
 - `outputs/quarterly_gini_by_dao.png`,
   `outputs/quarterly_top10_by_dao.png`,
-  `outputs/gini_vs_top10_scatter.png` — time-series and dissociation
+  `outputs/gini_vs_top10_scatter.png`: time-series and dissociation
   figures from `scripts/quarterly_figures.py`.
-- `outputs/institutional_conditions_chart.png` — institutional-conditions
+- `outputs/institutional_conditions_chart.png`: institutional-conditions
   bar chart from `institutional_analysis.py`.
-- `outputs/integrity_report.txt` — the integrity-check report.
-- `outputs/verification_report.txt` — the verification-pass report from
+- `outputs/integrity_report.txt`: the integrity-check report.
+- `outputs/verification_report.txt`: the verification-pass report from
   `scripts/verify_run.py`.
 
 ## Reproducing
 
 ```bash
-# Full fetch (long-running; resumable — skips any DAO whose raw files exist).
+# Full fetch (long-running; resumable, skips any DAO whose raw files exist).
 python scripts/snapshot_pilot.py
 
 # Recompute metrics from the saved raw data without re-fetching.
