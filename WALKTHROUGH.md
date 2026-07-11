@@ -40,12 +40,7 @@ Technical terms used in this document, defined on first use.
 | **GraphQL** | A query language for APIs. Rather than requesting different URLs (REST) or writing SQL against a database, the client sends a query specifying exactly which fields it wants, and the server returns only those. It uses HTTP POST. Snapshot's API is GraphQL. |
 | **Gini coefficient** | A value between 0 and 1 measuring how unequally a quantity is distributed. 0 indicates perfect equality; 1 indicates that a single holder has everything. It originates in economics (income inequality). |
 | **Top-10 share** | The fraction of total voting power held by the ten largest voters on a proposal, between 0 and 1. It differs from the Gini coefficient: the top-10 share considers only the largest voters, whereas the Gini coefficient describes the whole distribution. |
-| **Pagination** | The pattern in which an API returns results in chunks of at most N rows, requiring repeated calls to retrieve the remainder. |
-| **Cursor pagination** | Pagination by requesting the next batch starting after a specific marker (a timestamp, an id, and so on). It contrasts with offset pagination ("skip the first 5000, then return 1000"), which some APIs cap. |
-| **CSV** | Comma-separated values. A plain-text tabular format, human-readable but verbose. |
-| **Parquet** | A binary tabular format with the same rows and columns as CSV but compressed and columnar, often about ten times smaller. It is not human-readable and requires pandas, DuckDB, or a similar tool to open. |
-| **429** | The HTTP status code indicating that requests are arriving too quickly. It is the standard rate-limiting signal. |
-| **Exponential backoff** | A retry strategy in which the wait after a failed request increases with each successive retry (2s, then 4s, then 8s, and so on), reducing load on a struggling server. |
+
 
 ## 4. Data source
 
